@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#0A3D30">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <title>خطة خدام الوحدة الصباحية</title>
-  <meta name="description" content="توزيع واجبات خدام الوحدة الصباحية في شعبة المنشآت الصحية، مع تقرير جاهز للنسخ إلى واتساب.">
+  <title>تكليف | جدول العمل اليومي</title>
+  <meta name="description" content="تكليف: جدول العمل اليومي لفريق شعبة المنشآت الصحية، مع تقرير جاهز للنسخ إلى واتساب.">
   <style>
     @font-face {
       font-family: "Mada";
@@ -117,6 +117,7 @@
       letter-spacing: -0.02em;
       line-height: 1.25;
     }
+    .top .tagline { color: #c5ddd3; font-size: .95rem; font-weight: 600; }
     .top .manager {
       margin-top: 6px;
       color: #f0c75e;
@@ -851,12 +852,13 @@
       <div class="brand-row">
         <span class="brand-mark" aria-hidden="true">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#eef7f3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 20V9l8-5 8 5v11"/>
-            <path d="M9 20v-6h6v6"/>
+            <path d="M20 6h-9M20 12H8M20 18h-6"/>
+            <circle cx="6" cy="6" r="1.6"/><circle cx="4" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/>
           </svg>
         </span>
         <div>
-          <h1>خطة عمل الوحدة الصباحية</h1>
+          <h1>تكليف</h1>
+          <p class="tagline">جدول العمل اليومي · شعبة المنشآت الصحية</p>
           <p class="manager" id="manager" hidden></p>
         </div>
       </div>
@@ -879,15 +881,15 @@
     <nav class="nav" id="nav" role="tablist" aria-label="أقسام البرنامج">
       <button type="button" role="tab" data-tab="plan" aria-selected="true" aria-controls="panel-plan">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg>
-        <span class="tab-text tab-text-long">التوزيع</span><span class="tab-text tab-text-short">توزيع</span>
+        <span class="tab-text tab-text-long">جدول اليوم</span><span class="tab-text tab-text-short">اليوم</span>
       </button>
       <button type="button" role="tab" data-tab="people" aria-selected="false" aria-controls="panel-people">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.4"/><path d="M2.5 19c.8-3 3-4.8 6.5-4.8S14.7 16 15.5 19"/><path d="M14 14.5c2.4 0 4.3 1.2 5 3.5"/></svg>
-        <span class="tab-text tab-text-long">المنتسبون</span><span class="tab-text tab-text-short">أسماء</span>
+        <span class="tab-text tab-text-long">الفريق</span><span class="tab-text tab-text-short">الفريق</span>
       </button>
       <button type="button" role="tab" data-tab="sites" aria-selected="false" aria-controls="panel-sites">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20V8l8-4 8 4v12"/><path d="M9 20v-5h6v5"/></svg>
-        <span class="tab-text tab-text-long">المواقع</span><span class="tab-text tab-text-short">مواقع</span>
+        <span class="tab-text tab-text-long">نقاط العمل</span><span class="tab-text tab-text-short">النقاط</span>
       </button>
       <button type="button" role="tab" data-tab="settings" aria-selected="false" aria-controls="panel-settings">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -902,7 +904,7 @@
           <section class="sheet">
             <div class="sheet-toolbar">
               <div>
-                <h2>تقرير المجموعة</h2>
+                <h2>تقرير اليوم</h2>
                 <p class="meta">جاهز للنسخ إلى واتساب</p>
               </div>
               <div class="sheet-actions" id="sheet-actions">
@@ -922,14 +924,14 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h2>المنتسبون</h2>
-                <p class="hint">هنا فقط تعدّل الاسم والاستراحة والإجازة وموقع العمل. كل منتسب يظهر مرة واحدة.</p>
+                <h2>أعضاء الفريق</h2>
+                <p class="hint">هنا فقط تعدّل الاسم ويوم الراحة والإجازة ونقطة العمل. كل عضو يظهر مرة واحدة.</p>
               </div>
             </div>
             <form id="add-person" class="add">
-              <label>الاسم<input name="name" required placeholder="اسم المنتسب" autocomplete="off"></label>
-              <label>يوم الاستراحة<select name="rest"></select></label>
-              <label>موقع العمل<select name="site"></select></label>
+              <label>الاسم<input name="name" required placeholder="اسم العضو" autocomplete="off"></label>
+              <label>يوم الراحة<select name="rest"></select></label>
+              <label>نقطة العمل<select name="site"></select></label>
               <button class="solid" type="submit">إضافة</button>
             </form>
             <p id="add-error" class="error" hidden></p>
@@ -949,14 +951,14 @@
           <div class="card">
             <div class="card-head">
               <div>
-                <h2>المواقع</h2>
-                <p class="hint">أسماء المواقع وتفصيلاتها فقط. التعيين من تبويب المنتسبون. المعلّم بـ «جمعة فقط» يختفي من السبت إلى الخميس.</p>
+                <h2>نقاط العمل</h2>
+                <p class="hint">أسماء نقاط العمل وأقسامها فقط. التعيين من تبويب الفريق. المعلّم بـ «جمعة فقط» يختفي من السبت إلى الخميس.</p>
               </div>
             </div>
             <form id="add-site" class="add">
-              <label>اسم الموقع<input name="title" required placeholder="مثال: صحيات رقم 12" autocomplete="off"></label>
+              <label>اسم النقطة<input name="title" required placeholder="مثال: صحيات رقم 12" autocomplete="off"></label>
               <label class="check"><input name="fridayOnly" type="checkbox"> جمعة فقط</label>
-              <button class="solid" type="submit">إضافة الموقع</button>
+              <button class="solid" type="submit">إضافة النقطة</button>
             </form>
             <p id="site-error" class="error" hidden></p>
           </div>
@@ -967,14 +969,14 @@
       <section id="panel-settings" class="panel" role="tabpanel">
         <div class="block">
           <div class="settings-intro">
-            <h2>المواقع الثابتة</h2>
-            <p class="hint">اربط منتسباً بموقع لا يُغيَّر بالخطأ من قائمة المنتسبين. مثال: منتسب ثابت في موقع الغسل داخل صحيات صحن السيدة فاطمة ع.</p>
+            <h2>المهام الثابتة</h2>
+            <p class="hint">اربط عضواً بنقطة عمل لا تتغيّر بالخطأ من قائمة الفريق. مثال: عضو ثابت في موقع الغسل داخل صحيات صحن السيدة فاطمة ع.</p>
           </div>
 
           <form id="add-fixed" class="fixed-add">
-            <label>المنتسب<select name="person" required></select></label>
-            <label>الموقع<select name="site" required></select></label>
-            <label>التفصيلة / الوسم<input name="label" placeholder="مثال: موقع الغسل" autocomplete="off"></label>
+            <label>العضو<select name="person" required></select></label>
+            <label>نقطة العمل<select name="site" required></select></label>
+            <label>القسم / الوسم<input name="label" placeholder="مثال: موقع الغسل" autocomplete="off"></label>
             <button class="solid" type="submit">تثبيت</button>
           </form>
           <p id="fixed-error" class="error" hidden></p>
@@ -983,18 +985,18 @@
 
           <div class="settings-intro" id="backup-box">
             <h2>نسخة احتياطية</h2>
-            <p class="hint">صدّر الخطة قبل أي تجربة كبيرة، أو استورد ملفاً محفوظاً سابقاً. لا يغيّر شكل الصفحة. الأسماء تُحفظ على هذا الجهاز فقط؛ على جهاز جديد استورد ملف الخطة لتظهر.</p>
+            <p class="hint">صدّر الجدول قبل أي تجربة كبيرة، أو استورد ملفاً محفوظاً سابقاً. تُحفظ البيانات على هذا الجهاز فقط، والملف ينقلها إلى جهاز آخر.</p>
             <div class="toolbar" style="margin-top:8px">
-              <button type="button" class="ghost" id="export-data">تصدير الخطة</button>
-              <button type="button" class="soft" id="import-data">استيراد الخطة</button>
+              <button type="button" class="ghost" id="export-data">تصدير الجدول</button>
+              <button type="button" class="soft" id="import-data">استيراد الجدول</button>
               <input type="file" id="import-file" accept="application/json,.json" hidden>
             </div>
           </div>
 
           <div class="danger-zone">
-            <h3>استعادة الخطة</h3>
-            <p class="hint">يرجع المواقع والتوزيع والمواقع الثابتة إلى النسخة الأصلية، وتبقى الأسماء المحفوظة على هذا الجهاز.</p>
-            <p><button type="button" class="danger" id="reset-data">إرجاع الخطة الأصلية</button></p>
+            <h3>استعادة الجدول الأساسي</h3>
+            <p class="hint">يرجع نقاط العمل والجدول والمهام الثابتة إلى النسخة الأساسية، وتبقى الأسماء المحفوظة على هذا الجهاز.</p>
+            <p><button type="button" class="danger" id="reset-data">إرجاع الجدول الأساسي</button></p>
           </div>
         </div>
       </section>
@@ -1012,8 +1014,9 @@
       { id: "fri", name: "الجمعة" }
     ];
     const DAY_NAME = Object.fromEntries(DAYS.map((d) => [d.id, d.name]));
-    const STORE_KEY = "khadam-morning-unit-v4";
-    const LEGACY_KEYS = ["khadam-morning-unit-v1"];
+    const STORE_KEY = "takleef-v1";
+    // Read once and migrated, so data saved by earlier releases is kept.
+    const LEGACY_KEYS = ["khadam-morning-unit-v4", "khadam-morning-unit-v1"];
 
     function seed() {
       const zone = (id, label) => ({ id, label });
@@ -1046,38 +1049,38 @@
         id, name, rest, site, zone: zoneId || "", note: note || "", leave: false
       });
       const people = [
-        person("p1", "منتسب 1", "tue", "s4", "s4a"),
-        person("p2", "منتسب 2", "mon", "s4", "s4c"),
-        person("p3", "منتسب 3", "thu", "s4", "s4b"),
-        person("p4", "منتسب 4", "tue", "s4", "s4d"),
-        person("p5", "منتسب 5", "mon", "s4", "s4c", "أحواض الوضوء باب الامام الحسين(ع)"),
-        person("p6", "منتسب 6", "sat", "s5", "s5a"),
-        person("p7", "منتسب 7", "mon", "s5", "s5c", "صحيات جامع الشيخ الانصاري"),
-        person("p8", "منتسب 8", "sat", "s5", "s5b"),
-        person("p9", "منتسب 9", "thu", "s5", "s5c"),
-        person("p10", "منتسب 10", "sun", "s5", "s5d"),
-        person("p11", "منتسب 11", "wed", "s7", "", "زيارة صباحية"),
-        person("p12", "منتسب 12", "wed", "s8"),
-        person("p13", "منتسب 13", "wed", "s8"),
-        person("p14", "منتسب 14", "sat", "s9"),
-        person("p15", "منتسب 15", "thu", "s9"),
-        person("p16", "منتسب 16", "sun", "s10"),
-        person("p17", "منتسب 17", "wed", "s10"),
-        person("p18", "منتسب 18", "tue", "s11"),
-        person("p19", "منتسب 19", "sat", "s11", "", "غسل عام مع تنظيف المراوح"),
-        person("p20", "منتسب 20", "sun", "s14"),
-        person("p21", "منتسب 21", "sun", "fatima", "", "رقم 16 قرب المضيف.. المجمع الإداري وقاعة العد والفرز …زيارة صباحية"),
-        person("p22", "منتسب 22", "mon", "fatima", "", "رقم 18 قرب المنارة…زيارة صباحية"),
-        person("p23", "منتسب 23", "tue", "fatima", "", "160+ قاعة امنه وجعفر الطيار"),
-        person("p24", "منتسب 24", "sat", "fatima", "", "موقع الغسل"),
-        person("p25", "منتسب 25", "mon", "farewell"),
-        person("p26", "منتسب 26", "thu", "garage", "", "استراحة الغدير ومتنزه المعلمين"),
-        person("p27", "منتسب 27", "sat", "murtada"),
-        person("p28", "منتسب 28", "sun", "ridha", "", "صحية رقم 6 …..الطابق الاول"),
-        person("p29", "منتسب 29", "wed", "ridha", "", "صحية رقم 6 …..الطابق الاول"),
-        person("p30", "منتسب 30", "mon", "ridha", "", "صحية رقم 6 …..الطابق الثاني"),
-        person("p31", "منتسب 31", "tue", "ridha", "", "صحية رقم 3 …..الطابق الاول…صحيات الورش قرب دار ابو طالب"),
-        person("p32", "منتسب 32", "thu", "ridha", "", "صحية رقم 3 الطابق الثاني")
+        person("p1", "عضو 1", "tue", "s4", "s4a"),
+        person("p2", "عضو 2", "mon", "s4", "s4c"),
+        person("p3", "عضو 3", "thu", "s4", "s4b"),
+        person("p4", "عضو 4", "tue", "s4", "s4d"),
+        person("p5", "عضو 5", "mon", "s4", "s4c", "أحواض الوضوء باب الامام الحسين(ع)"),
+        person("p6", "عضو 6", "sat", "s5", "s5a"),
+        person("p7", "عضو 7", "mon", "s5", "s5c", "صحيات جامع الشيخ الانصاري"),
+        person("p8", "عضو 8", "sat", "s5", "s5b"),
+        person("p9", "عضو 9", "thu", "s5", "s5c"),
+        person("p10", "عضو 10", "sun", "s5", "s5d"),
+        person("p11", "عضو 11", "wed", "s7", "", "زيارة صباحية"),
+        person("p12", "عضو 12", "wed", "s8"),
+        person("p13", "عضو 13", "wed", "s8"),
+        person("p14", "عضو 14", "sat", "s9"),
+        person("p15", "عضو 15", "thu", "s9"),
+        person("p16", "عضو 16", "sun", "s10"),
+        person("p17", "عضو 17", "wed", "s10"),
+        person("p18", "عضو 18", "tue", "s11"),
+        person("p19", "عضو 19", "sat", "s11", "", "غسل عام مع تنظيف المراوح"),
+        person("p20", "عضو 20", "sun", "s14"),
+        person("p21", "عضو 21", "sun", "fatima", "", "رقم 16 قرب المضيف.. المجمع الإداري وقاعة العد والفرز …زيارة صباحية"),
+        person("p22", "عضو 22", "mon", "fatima", "", "رقم 18 قرب المنارة…زيارة صباحية"),
+        person("p23", "عضو 23", "tue", "fatima", "", "160+ قاعة امنه وجعفر الطيار"),
+        person("p24", "عضو 24", "sat", "fatima", "", "موقع الغسل"),
+        person("p25", "عضو 25", "mon", "farewell"),
+        person("p26", "عضو 26", "thu", "garage", "", "استراحة الغدير ومتنزه المعلمين"),
+        person("p27", "عضو 27", "sat", "murtada"),
+        person("p28", "عضو 28", "sun", "ridha", "", "صحية رقم 6 …..الطابق الاول"),
+        person("p29", "عضو 29", "wed", "ridha", "", "صحية رقم 6 …..الطابق الاول"),
+        person("p30", "عضو 30", "mon", "ridha", "", "صحية رقم 6 …..الطابق الثاني"),
+        person("p31", "عضو 31", "tue", "ridha", "", "صحية رقم 3 …..الطابق الاول…صحيات الورش قرب دار ابو طالب"),
+        person("p32", "عضو 32", "thu", "ridha", "", "صحية رقم 3 الطابق الثاني")
       ];
       const fixedPosts = [
         { id: "f1", personId: "p24", siteId: "fatima", zoneId: "", label: "موقع الغسل" }
@@ -1105,12 +1108,21 @@
       });
       return true;
     }
+    // Placeholder names from the earlier wording; real names are never touched.
+    function renamePlaceholders(people) {
+      let changed = false;
+      people.forEach((p) => {
+        const m = /^منتسب (\d+)$/.exec(p.name || "");
+        if (m) { p.name = "عضو " + m[1]; changed = true; }
+      });
+      return changed;
+    }
     function normalizeState(saved) {
       saved.daily = saved.daily || {};
       saved.meta = saved.meta && typeof saved.meta === "object" ? saved.meta : {};
       saved.sites.forEach((site) => { site.zones = site.zones || []; });
       if (!Array.isArray(saved.fixedPosts)) saved.fixedPosts = [];
-      let dirty = false;
+      let dirty = renamePlaceholders(saved.people);
       if (!saved.meta.fixedMigrated) {
         migrateFixedPost(saved);
         saved.meta.fixedMigrated = true;
@@ -1156,7 +1168,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "khadam-morning-unit-" + todayISO() + ".json";
+      a.download = "takleef-" + todayISO() + ".json";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1165,8 +1177,9 @@
     function importPlanObject(raw) {
       const data = raw && raw.data && typeof raw.data === "object" ? raw.data : raw;
       if (!data || !Array.isArray(data.people) || !Array.isArray(data.sites)) {
-        throw new Error("الملف لا يحتوي على منتسبين ومواقع صالحين.");
+        throw new Error("الملف لا يحتوي على أعضاء ونقاط عمل صالحة.");
       }
+      renamePlaceholders(data.people);
       data.daily = data.daily || {};
       data.fixedPosts = Array.isArray(data.fixedPosts) ? data.fixedPosts : [];
       data.meta = data.meta && typeof data.meta === "object" ? data.meta : { fixedMigrated: true };
@@ -1221,7 +1234,7 @@
     }
     function byName(a, b) { return a.name.localeCompare(b.name, "ar"); }
     function dayOptions(selected) {
-      const head = `<option value=""${selected ? "" : " selected"}>بلا استراحة أسبوعية</option>`;
+      const head = `<option value=""${selected ? "" : " selected"}>بلا يوم راحة</option>`;
       return head + DAYS.map((d) => `<option value="${d.id}"${d.id === selected ? " selected" : ""}>${d.name}</option>`).join("");
     }
     function openSitesFor(dateISO) {
@@ -1230,19 +1243,19 @@
     }
     function siteOptions(selected, openOnlyDay, emptyLabel) {
       const sites = state.sites.filter((s) => !openOnlyDay || !s.fridayOnly || openOnlyDay === "fri");
-      const blank = emptyLabel || "بانتظار موقع";
+      const blank = emptyLabel || "بلا نقطة عمل";
       return `<option value="">${blank}</option>` + sites.map((s) =>
         `<option value="${esc(s.id)}"${s.id === selected ? " selected" : ""}>${esc(s.title)}</option>`
       ).join("");
     }
     function zoneOptions(siteId, selected) {
       const zones = (siteById(siteId) || {}).zones || [];
-      return `<option value="">بدون تفصيلة</option>` + zones.map((z) =>
+      return `<option value="">بدون قسم</option>` + zones.map((z) =>
         `<option value="${esc(z.id)}"${z.id === selected ? " selected" : ""}>${esc(z.label)}</option>`
       ).join("");
     }
     function personOptions(selected) {
-      return `<option value="">اختر منتسباً</option>` + state.people
+      return `<option value="">اختر عضواً</option>` + state.people
         .slice()
         .sort((a, b) => a.name.localeCompare(b.name, "ar"))
         .map((p) => `<option value="${esc(p.id)}"${p.id === selected ? " selected" : ""}>${esc(p.name)}</option>`)
@@ -1399,7 +1412,7 @@
       const view = classify(dateISO);
       const lines = [
         "*بسم الله الرحمن الرحيم*",
-        "*خطه عمل خدام الوحده الصباحية شعبة المنشآت الصحية*",
+        "*جدول العمل اليومي - شعبة المنشآت الصحية*",
         "*... يوم " + DAY_NAME[view.day] + " " + dateISO.split("-").join("/") + " ...*",
         ""
       ];
@@ -1413,13 +1426,13 @@
         lines.push("");
       });
       if (view.waiting.length) {
-        lines.push("*بانتظار تحديد موقع*");
+        lines.push("*بانتظار نقطة عمل*");
         view.waiting.forEach((person, index) => lines.push((index + 1) + "-" + person.name));
         lines.push("");
       }
       const detailed = view.openSites.filter((site) => site.zones.length && uniqueRows(view.bySite.get(site.id) || []).some((row) => row.zoneId));
       if (detailed.length) {
-        lines.push("*خطه توزيع المهام على المنتسبين*");
+        lines.push("*توزيع المهام على الفريق*");
         lines.push("");
         detailed.forEach((site) => {
           lines.push("*" + site.title + "*");
@@ -1468,7 +1481,7 @@
       const working = [...view.bySite.values()].reduce((sum, rows) => sum + uniqueRows(rows).length, 0);
       document.getElementById("stats").innerHTML = [
         ["في الدوام", working, "work"],
-        ["استراحة", view.rest.length, "rest"],
+        ["راحة", view.rest.length, "rest"],
         ["إجازة", view.leave.length, "leave"],
         ["بانتظار", view.waiting.length, "wait"]
       ].map(([label, count, tone]) => `<span class="stat" data-tone="${tone}">${label} <b>${count}</b></span>`).join("");
@@ -1508,11 +1521,11 @@
           <ul class="plain">${people.map((p) => `<li>${esc(p.name)}</li>`).join("")}</ul>
         </article>`;
       };
-      blocks.push(statusCard("wait", "بانتظار تحديد موقع", view.waiting));
-      blocks.push(statusCard("rest", "استراحة هذا اليوم", view.rest));
-      blocks.push(statusCard("leave", "مجازون", view.leave));
+      blocks.push(statusCard("wait", "بانتظار نقطة عمل", view.waiting));
+      blocks.push(statusCard("rest", "في راحة اليوم", view.rest));
+      blocks.push(statusCard("leave", "في إجازة", view.leave));
 
-      document.getElementById("board").innerHTML = blocks.join("") || `<div class="empty">لا يوجد منتسبون في هذا اليوم.</div>`;
+      document.getElementById("board").innerHTML = blocks.join("") || `<div class="empty">لا يوجد أعضاء في هذا اليوم.</div>`;
       if (!reportDirty) setReport(buildReport(dateISO), false, "");
     }
 
@@ -1529,10 +1542,10 @@
       const open = openPersonId === person.id;
       const badges = [];
       if (fixed) badges.push(`<span class="chip chip-fixed">ثابت${fixed.label ? " · " + esc(fixed.label) : ""}</span>`);
-      if (person.leave) badges.push(`<span class="chip" style="background:var(--warn-bg);color:var(--warn)">مجاز</span>`);
-      const siteLine = (site ? esc(site.title) : "بلا موقع") + (locked ? " · مقفول" : "");
+      if (person.leave) badges.push(`<span class="chip" style="background:var(--warn-bg);color:var(--warn)">في إجازة</span>`);
+      const siteLine = (site ? esc(site.title) : "بلا نقطة عمل") + (locked ? " · مقفلة" : "");
       const zoneField = zones.length
-        ? `<label>التفصيلة<select name="zone"${locked ? " disabled" : ""}>${zoneOptions(person.site, person.zone)}</select></label>`
+        ? `<label>القسم<select name="zone"${locked ? " disabled" : ""}>${zoneOptions(person.site, person.zone)}</select></label>`
         : "";
       return `<form class="person${open ? " is-open" : ""}" data-person="${esc(person.id)}">
         <div class="person-head">
@@ -1542,21 +1555,21 @@
           </div>
           <div class="person-side">
             <button type="button" class="soft-edit" data-toggle-person="${esc(person.id)}">${open ? "إغلاق" : "تعديل"}</button>
-            <label class="check"><input name="leave" type="checkbox"${person.leave ? " checked" : ""}> مجاز</label>
+            <label class="check"><input name="leave" type="checkbox"${person.leave ? " checked" : ""}> في إجازة</label>
           </div>
         </div>
         <div class="person-body">
           ${zones.length ? "" : `<input type="hidden" name="zone" value="">`}
           <div class="fields">
             <label class="span-2">الاسم<input name="name" value="${esc(person.name)}" required autocomplete="off"></label>
-            <label>الاستراحة<select name="rest">${dayOptions(person.rest)}</select></label>
-            <label>الموقع<select name="site"${locked ? " disabled" : ""}>${siteOptions(person.site)}</select></label>
+            <label>يوم الراحة<select name="rest">${dayOptions(person.rest)}</select></label>
+            <label>نقطة العمل<select name="site"${locked ? " disabled" : ""}>${siteOptions(person.site)}</select></label>
             ${zoneField}
             <label class="span-2">ملاحظة التقرير<input name="note" value="${esc(person.note)}" autocomplete="off"></label>
           </div>
           <div class="person-actions">
-            <span class="meta">${locked ? "الموقع يُغيَّر من الإعدادات" : ""}</span>
-            <button type="button" class="danger" data-delete-person="${esc(person.id)}">حذف المنتسب</button>
+            <span class="meta">${locked ? "المهمة الثابتة تتغيّر من الإعدادات" : ""}</span>
+            <button type="button" class="danger" data-delete-person="${esc(person.id)}">حذف العضو</button>
           </div>
         </div>
       </form>`;
@@ -1580,24 +1593,24 @@
       document.getElementById("sites-list").innerHTML = state.sites.map((site) => {
         const zones = (site.zones || []).map((zone) => `
           <div class="zone-line">
-            <input data-zone-label="${esc(site.id)}" data-zone="${esc(zone.id)}" value="${esc(zone.label)}" aria-label="اسم التفصيلة">
+            <input data-zone-label="${esc(site.id)}" data-zone="${esc(zone.id)}" value="${esc(zone.label)}" aria-label="اسم القسم">
             <button type="button" class="danger" data-delete-zone="${esc(site.id)}" data-zone="${esc(zone.id)}">حذف</button>
           </div>`).join("");
         return `<form class="site-edit" data-site="${esc(site.id)}">
           <div class="site-row">
-            <label>اسم الموقع<input name="title" value="${esc(site.title)}" required></label>
+            <label>اسم النقطة<input name="title" value="${esc(site.title)}" required></label>
             <label class="check"><input name="fridayOnly" type="checkbox"${site.fridayOnly ? " checked" : ""}> جمعة فقط</label>
           </div>
-          <div class="zones">${zones}<button type="button" class="texty" data-add-zone="${esc(site.id)}">إضافة تفصيلة داخل الموقع</button></div>
-          <button type="button" class="danger" data-delete-site="${esc(site.id)}">حذف الموقع</button>
+          <div class="zones">${zones}<button type="button" class="texty" data-add-zone="${esc(site.id)}">إضافة قسم داخل النقطة</button></div>
+          <button type="button" class="danger" data-delete-site="${esc(site.id)}">حذف النقطة</button>
         </form>`;
-      }).join("") || `<div class="empty">لا مواقع بعد.</div>`;
+      }).join("") || `<div class="empty">لا نقاط عمل بعد.</div>`;
     }
 
     function paintFixed() {
       const form = document.getElementById("add-fixed");
       form.person.innerHTML = personOptions("");
-      form.site.innerHTML = siteOptions("", null, "اختر موقعاً");
+      form.site.innerHTML = siteOptions("", null, "اختر نقطة عمل");
       const list = state.fixedPosts || [];
       document.getElementById("fixed-list").innerHTML = list.length
         ? list.map((fix) => {
@@ -1605,13 +1618,13 @@
             const site = siteById(fix.siteId);
             return `<article class="fixed-card" data-fixed="${esc(fix.id)}">
               <div>
-                <div class="who">${person ? esc(person.name) : "منتسب محذوف"}</div>
-                <div class="where">${site ? esc(site.title) : "موقع محذوف"}${fix.label ? " · " + esc(fix.label) : ""}</div>
+                <div class="who">${person ? esc(person.name) : "عضو محذوف"}</div>
+                <div class="where">${site ? esc(site.title) : "نقطة محذوفة"}${fix.label ? " · " + esc(fix.label) : ""}</div>
               </div>
-              <button type="button" class="danger" data-delete-fixed="${esc(fix.id)}">فك التثبيت</button>
+              <button type="button" class="danger" data-delete-fixed="${esc(fix.id)}">إلغاء التثبيت</button>
             </article>`;
           }).join("")
-        : `<div class="empty">لا مواقع ثابتة بعد. ثبّت أول منتسب من النموذج أعلاه.</div>`;
+        : `<div class="empty">لا مهام ثابتة بعد. ثبّت أول عضو من النموذج أعلاه.</div>`;
     }
 
     function refreshEditors() {
@@ -1644,7 +1657,7 @@
       const name = form.name.value.trim();
       if (!name) { form.name.value = person.name; return; }
       if (nameTaken(name, person.id)) {
-        form.name.setCustomValidity("هذا المنتسب موجود في القائمة");
+        form.name.setCustomValidity("هذا العضو موجود في القائمة");
         form.name.reportValidity();
         form.name.value = person.name;
         form.name.setCustomValidity("");
@@ -1684,7 +1697,7 @@
       applyDate(dateInput.value || todayISO(), { keepDirty: reportDirty });
       if (reportDirty) {
         document.getElementById("report-note").hidden = false;
-        document.getElementById("report-note").textContent = "تغيّر اليوم والتوزيع، والنص ما زال تعديلك. «إعادة البناء» يكتبه من جديد.";
+        document.getElementById("report-note").textContent = "تغيّر اليوم والجدول، والنص ما زال تعديلك. «إعادة البناء» يكتبه من جديد.";
       }
     });
     document.getElementById("prev-day").addEventListener("click", () => {
@@ -1713,11 +1726,11 @@
       reportDirty = true;
       const box = document.getElementById("report-note");
       box.hidden = false;
-      box.textContent = "هذا النص معدّل بيدك. «إعادة البناء» تستبدله بالتوزيع الظاهر.";
+      box.textContent = "هذا النص معدّل بيدك. «إعادة البناء» تستبدله بالجدول الظاهر.";
     });
     document.getElementById("rebuild-report").addEventListener("click", () => {
       setReport(buildReport(dateInput.value), false, "");
-      document.getElementById("copy-msg").textContent = "أُعيد بناء التقرير من توزيع هذا اليوم.";
+      document.getElementById("copy-msg").textContent = "أُعيد بناء التقرير من جدول هذا اليوم.";
     });
     document.getElementById("copy-report").addEventListener("click", async () => {
       const button = document.getElementById("copy-report");
@@ -1750,8 +1763,8 @@
       const form = event.target;
       const error = document.getElementById("add-error");
       const name = form.name.value.trim();
-      if (!name) { error.hidden = false; error.textContent = "اكتب اسم المنتسب أولاً."; form.name.focus(); return; }
-      if (nameTaken(name)) { error.hidden = false; error.textContent = "هذا المنتسب موجود مسبقاً. عدّله من القائمة ولا تضفه مرتين."; form.name.focus(); return; }
+      if (!name) { error.hidden = false; error.textContent = "اكتب اسم العضو أولاً."; form.name.focus(); return; }
+      if (nameTaken(name)) { error.hidden = false; error.textContent = "هذا العضو موجود مسبقاً. عدّله من القائمة ولا تضفه مرتين."; form.name.focus(); return; }
       error.hidden = true;
       state.people.push({ id: nextId("p", state.people), name, rest: form.rest.value, site: form.site.value, zone: "", note: "", leave: false });
       form.reset();
@@ -1812,7 +1825,7 @@
         save();
         refreshEditors();
         ok.hidden = false;
-        ok.textContent = "تم استيراد الخطة من الملف.";
+        ok.textContent = "تم استيراد الجدول من الملف.";
       } catch (err) {
         error.hidden = false;
         error.textContent = err && err.message ? err.message : "تعذّر قراءة ملف الاستيراد.";
@@ -1831,9 +1844,9 @@
       document.getElementById("people-filter").value = "";
       save();
       refreshEditors();
-      document.getElementById("copy-msg").textContent = "رجعت الخطة الأصلية.";
+      document.getElementById("copy-msg").textContent = "رجع الجدول الأساسي.";
       document.getElementById("fixed-ok").hidden = false;
-      document.getElementById("fixed-ok").textContent = "رجعت الخطة الأصلية مع المواقع الثابتة.";
+      document.getElementById("fixed-ok").textContent = "رجع الجدول الأساسي مع المهام الثابتة.";
     });
 
     document.getElementById("add-site").addEventListener("submit", (event) => {
@@ -1841,7 +1854,7 @@
       const form = event.target;
       const error = document.getElementById("site-error");
       const title = form.title.value.trim();
-      if (!title) { error.hidden = false; error.textContent = "اكتب اسم الموقع أولاً."; return; }
+      if (!title) { error.hidden = false; error.textContent = "اكتب اسم النقطة أولاً."; return; }
       error.hidden = true;
       state.sites.push({ id: nextId("s", state.sites), title, fridayOnly: form.fridayOnly.checked, zones: [] });
       form.reset();
@@ -1873,7 +1886,7 @@
       const add = event.target.closest("[data-add-zone]");
       if (add) {
         const site = siteById(add.dataset.addZone);
-        site.zones.push({ id: nextId(site.id + "z", site.zones), label: "تفصيلة جديدة" });
+        site.zones.push({ id: nextId(site.id + "z", site.zones), label: "قسم جديد" });
         save();
         refreshEditors();
         return;
@@ -1910,13 +1923,13 @@
       const label = form.label.value.trim();
       if (!personId || !siteId) {
         error.hidden = false;
-        error.textContent = "اختر المنتسب والموقع معاً.";
+        error.textContent = "اختر العضو ونقطة العمل معاً.";
         return;
       }
       const person = personById(personId);
       if (!person) {
         error.hidden = false;
-        error.textContent = "المنتسب غير موجود.";
+        error.textContent = "العضو غير موجود.";
         return;
       }
       error.hidden = true;
@@ -1935,30 +1948,30 @@
       save();
       refreshEditors();
       ok.hidden = false;
-      ok.textContent = "تم تثبيت " + person.name + " في الموقع المختار.";
+      ok.textContent = "تم تثبيت " + person.name + " في النقطة المختارة.";
     });
     document.getElementById("fixed-list").addEventListener("click", (event) => {
       const button = event.target.closest("[data-delete-fixed]");
-      if (!button || !wantsConfirm(button, "fix" + button.dataset.deleteFixed, "تأكيد الفك")) return;
+      if (!button || !wantsConfirm(button, "fix" + button.dataset.deleteFixed, "تأكيد الإلغاء")) return;
       state.fixedPosts = (state.fixedPosts || []).filter((f) => f.id !== button.dataset.deleteFixed);
       save();
       refreshEditors();
       const ok = document.getElementById("fixed-ok");
       ok.hidden = false;
-      ok.textContent = "فُك التثبيت. صار الموقع قابلاً للتعديل من المنتسبون.";
+      ok.textContent = "أُلغي التثبيت. صارت نقطة العمل قابلة للتعديل من الفريق.";
     });
 
     document.addEventListener("click", (event) => {
       if (!armed || event.target === armed.button) return;
-      if (armed.button.id === "reset-data") armed.button.textContent = "إرجاع الخطة الأصلية";
-      else if (armed.button.dataset.deleteFixed) armed.button.textContent = "فك التثبيت";
+      if (armed.button.id === "reset-data") armed.button.textContent = "إرجاع الجدول الأساسي";
+      else if (armed.button.dataset.deleteFixed) armed.button.textContent = "إلغاء التثبيت";
       else armed.button.textContent = "حذف";
       armed = null;
     });
 
     applyDate(todayISO());
     refreshEditors();
-    window.__khadam = {
+    window.takleef = {
       classify, buildReport, weekdayId, seed, fixedByPerson, migrateFixedPost, importPlanObject,
       shiftDate, ensureDayPlan, redistributeDay, assignmentFor, applyDate
     };

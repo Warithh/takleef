@@ -1,16 +1,42 @@
-# خطة خدام الوحدة الصباحية
+# Takleef · تكليف
 
-توزيع يومي لخدام شعبة المنشآت الصحية مع تقرير واتساب.
+[![Live](https://img.shields.io/badge/live-takleef-0f5c45)](https://warithh.github.io/takleef/)
 
-- **التوزيع**: عرض يوم الدوام وتقرير الواتساب في بطاقات.
-- **المنتسبون**: تعديل الاسم والاستراحة والإجازة وموقع العمل؛ كل منتسب مرة واحدة.
-- **المواقع**: أسماء المواقع وتفصيلاتها فقط.
-- **الإعدادات**: المواقع الثابتة (مثل منتسب في موقع الغسل)، تصدير/استيراد JSON، واستعادة الخطة الأصلية.
+A daily duty roster for field teams. It builds the day's schedule from rest days, leave and fixed tasks, then writes a report that is ready to paste into WhatsApp.
 
-من كان في يوم استراحته، أو مؤشراً مجازاً، لا يدخل التوزيع. صحيات الرابطة، ومتنقلة گراج أبو تراب، واستراحة المرتضى تُفتح يوم الجمعة فقط. المنتسب المثبت لا يُنقل موقعه إلا بعد فك التثبيت من الإعدادات.
+**Live:** https://warithh.github.io/takleef/
 
-الحفظ المحلي: `khadam-morning-unit-v4` (مع قراءة قديمة من v1 عند الحاجة).
+![Takleef daily schedule](docs/screenshot.png)
 
-الصفحة: https://warithh.github.io/khadam-morning-unit/
+## Features
 
-**الأسماء:** النسخة المنشورة بلا أسماء حقيقية. الأسماء تُحفظ في المتصفح، وتُنقل بين الأجهزة بملف الخطة من الإعدادات.
+- **Daily schedule:** every date keeps its own roster, and you can move between days.
+- **Fair rotation:** members are spread across work points, avoiding repeats within the week.
+- **Rules built in:** weekly rest days, leave, Friday-only points and fixed tasks.
+- **WhatsApp report:** formatted text that can be edited before copying.
+- **Backup:** JSON export and import.
+- **Arabic, right-to-left interface** for phone and desktop.
+
+## How it works
+
+A single static page in plain HTML, CSS and JavaScript, with no build step and no dependencies. Data stays in the browser (`localStorage`); there is no server and no account.
+
+## Run and test
+
+Open `index.html` in a browser. The tests need Node.js 20 or later:
+
+```sh
+node --test
+```
+
+## License notes
+
+The interface font is [Mada](fonts/OFL.txt), under the SIL Open Font License.
+
+---
+
+<div dir="rtl">
+
+**تكليف** جدول عمل يومي للفرق الميدانية: يوزّع الأعضاء على نقاط العمل حسب أيام الراحة والإجازات والمهام الثابتة، ويكتب تقريراً جاهزاً للنسخ إلى واتساب. البيانات تبقى في المتصفح، بلا خادم وبلا حساب.
+
+</div>
