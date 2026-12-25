@@ -857,7 +857,7 @@
         </span>
         <div>
           <h1>خطة عمل الوحدة الصباحية</h1>
-          <p class="manager">مسؤول الوحدة</p>
+          <p class="manager" id="manager" hidden></p>
         </div>
       </div>
       <label class="date-field">تاريخ الدوام
@@ -968,7 +968,7 @@
         <div class="block">
           <div class="settings-intro">
             <h2>المواقع الثابتة</h2>
-            <p class="hint">اربط منتسباً بموقع لا يُغيَّر بالخطأ من قائمة المنتسبين. مثال: منتسب 24 ثابت في موقع الغسل داخل صحيات صحن السيدة فاطمة ع.</p>
+            <p class="hint">اربط منتسباً بموقع لا يُغيَّر بالخطأ من قائمة المنتسبين. مثال: منتسب ثابت في موقع الغسل داخل صحيات صحن السيدة فاطمة ع.</p>
           </div>
 
           <form id="add-fixed" class="fixed-add">
@@ -983,7 +983,7 @@
 
           <div class="settings-intro" id="backup-box">
             <h2>نسخة احتياطية</h2>
-            <p class="hint">صدّر الخطة قبل أي تجربة كبيرة، أو استورد ملفاً محفوظاً سابقاً. لا يغيّر شكل الصفحة.</p>
+            <p class="hint">صدّر الخطة قبل أي تجربة كبيرة، أو استورد ملفاً محفوظاً سابقاً. لا يغيّر شكل الصفحة. الأسماء تُحفظ على هذا الجهاز فقط؛ على جهاز جديد استورد ملف الخطة لتظهر.</p>
             <div class="toolbar" style="margin-top:8px">
               <button type="button" class="ghost" id="export-data">تصدير الخطة</button>
               <button type="button" class="soft" id="import-data">استيراد الخطة</button>
@@ -993,7 +993,7 @@
 
           <div class="danger-zone">
             <h3>استعادة الخطة</h3>
-            <p class="hint">يرجع الأسماء والمواقع والمواقع الثابتة إلى النسخة الأصلية.</p>
+            <p class="hint">يرجع المواقع والتوزيع والمواقع الثابتة إلى النسخة الأصلية، وتبقى الأسماء المحفوظة على هذا الجهاز.</p>
             <p><button type="button" class="danger" id="reset-data">إرجاع الخطة الأصلية</button></p>
           </div>
         </div>
@@ -1091,16 +1091,16 @@
     let openPersonId = null;
     let armed = null;
 
-    function migrateHassanFixed(data) {
+    function migrateFixedPost(data) {
       if (!Array.isArray(data.fixedPosts)) data.fixedPosts = [];
-      const hassan = data.people.find((p) => p.name.trim() === "منتسب 24");
-      if (!hassan || !/غسل/.test(hassan.note || "")) return false;
-      if (data.fixedPosts.some((f) => f.personId === hassan.id)) return false;
+      const washer = data.people.find((p) => p.id === "p24");
+      if (!washer || !/غسل/.test(washer.note || "")) return false;
+      if (data.fixedPosts.some((f) => f.personId === washer.id)) return false;
       data.fixedPosts.push({
         id: "f1",
-        personId: hassan.id,
-        siteId: hassan.site || "fatima",
-        zoneId: hassan.zone || "",
+        personId: washer.id,
+        siteId: washer.site || "fatima",
+        zoneId: washer.zone || "",
         label: "موقع الغسل"
       });
       return true;
@@ -1112,7 +1112,7 @@
       if (!Array.isArray(saved.fixedPosts)) saved.fixedPosts = [];
       let dirty = false;
       if (!saved.meta.fixedMigrated) {
-        migrateHassanFixed(saved);
+        migrateFixedPost(saved);
         saved.meta.fixedMigrated = true;
         dirty = true;
       }
@@ -1615,6 +1615,9 @@
     }
 
     function refreshEditors() {
+      const manager = document.getElementById("manager");
+      manager.textContent = (state.meta && state.meta.manager) || "";
+      manager.hidden = !manager.textContent;
       paintPeople();
       paintSites();
       paintFixed();
@@ -1817,7 +1820,12 @@
     });
     document.getElementById("reset-data").addEventListener("click", (event) => {
       if (!wantsConfirm(event.currentTarget, "reset", "تأكيد الإرجاع")) return;
+      // The public page carries no real names, so keep the ones on this device.
+      const known = new Map(state.people.map((p) => [p.id, p.name]));
+      const manager = state.meta && state.meta.manager;
       state = seed();
+      state.people.forEach((p) => { p.name = known.get(p.id) || p.name; });
+      if (manager) state.meta.manager = manager;
       reportDirty = false;
       peopleQuery = "";
       document.getElementById("people-filter").value = "";
@@ -1951,7 +1959,7 @@
     applyDate(todayISO());
     refreshEditors();
     window.__khadam = {
-      classify, buildReport, weekdayId, seed, fixedByPerson, migrateHassanFixed, importPlanObject,
+      classify, buildReport, weekdayId, seed, fixedByPerson, migrateFixedPost, importPlanObject,
       shiftDate, ensureDayPlan, redistributeDay, assignmentFor, applyDate
     };
   </script>

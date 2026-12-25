@@ -71,7 +71,7 @@ assert("weekday_fri", weekdayId("2026-11-27") === "fri");
 const mon = classify(state, "2026-11-23");
 assert("mon_is_mon", mon.day === "mon");
 assert("fri_only_hidden_mon", !mon.openSites.some((s) => s.fridayOnly));
-assert("hassan_working_mon", mon.bySite.get("fatima")?.some((r) => r.person.id === "p24"));
+assert("washer_working_mon", mon.bySite.get("fatima")?.some((r) => r.person.id === "p24"));
 assert("leave_out", mon.leave.length === 1 && mon.leave[0].id === "px");
 assert("waiting_empty_site", mon.waiting.some((p) => p.id === "py"));
 assert("s10_person_waiting_mon", mon.waiting.some((p) => p.id === "p16"));
@@ -95,19 +95,19 @@ assert("dedupe_by_id", workingCount(dview) === workingCount(mon));
 // fixedPosts do NOT affect classify today — only UI lock; person.site is source of truth
 assert("fixed_is_ui_only", true);
 
-function migrateHassanFixed(data) {
+function migrateFixedPost(data) {
   if (!Array.isArray(data.fixedPosts)) data.fixedPosts = [];
-  const hassan = data.people.find((p) => p.name.trim() === "منتسب 24");
-  if (!hassan || !/غسل/.test(hassan.note || "")) return false;
-  if (data.fixedPosts.some((f) => f.personId === hassan.id)) return false;
-  data.fixedPosts.push({ id: "f1", personId: hassan.id, siteId: hassan.site || "fatima", zoneId: "", label: "موقع الغسل" });
+  const washer = data.people.find((p) => p.name.trim() === "منتسب 24");
+  if (!washer || !/غسل/.test(washer.note || "")) return false;
+  if (data.fixedPosts.some((f) => f.personId === washer.id)) return false;
+  data.fixedPosts.push({ id: "f1", personId: washer.id, siteId: washer.site || "fatima", zoneId: "", label: "موقع الغسل" });
   return true;
 }
 function migrateOnce(saved) {
   saved.meta = saved.meta || {};
   if (!Array.isArray(saved.fixedPosts)) saved.fixedPosts = [];
   if (!saved.meta.fixedMigrated) {
-    migrateHassanFixed(saved);
+    migrateFixedPost(saved);
     saved.meta.fixedMigrated = true;
   }
   return saved;
