@@ -16,15 +16,18 @@
   <meta property="og:image" content="https://warithh.github.io/takleef/docs/screenshot.png">
   <link rel="canonical" href="https://warithh.github.io/takleef/">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/Mada.woff2" as="font" type="font/woff2" crossorigin>
   <script src="maker-card.js" defer></script>
   <style>
     @font-face {
       font-family: "Mada";
-      src: url("fonts/Mada.ttf") format("truetype");
+      src: url("fonts/Mada.woff2") format("woff2");
       font-weight: 200 900;
       font-style: normal;
       font-display: swap;
     }
+    /* The day is drawn by script: wait for it so the page does not jump while loading. */
+    body:has(#board:empty) :is(.dayline, .nav, main, maker-card) { visibility: hidden; }
     :root {
       --cobalt: #174a8b;
       --cobalt-deep: #0f3364;
